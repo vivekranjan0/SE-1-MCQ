@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering — MCQ Practice Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #fdf8f0;
+    --cream: #f5edd8;
+    --accent: #b5451b;
+    --accent2: #2c5f8a;
+    --gold: #c9943a;
+    --light-rule: #e8d9be;
+    --success: #2d7a4f;
+    --wrong: #a32020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Cover / Header */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 64px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 39px,
+      rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px
+    );
+  }
+  .cover-inner { position: relative; max-width: 800px; margin: 0 auto; }
+  .cover-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .cover-tag::after { content: ''; flex: 1; height: 1px; background: var(--gold); opacity: 0.4; }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .cover-sub {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: rgba(253,248,240,0.6);
+    margin-top: 10px;
+  }
+  .cover-meta {
+    margin-top: 32px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(253,248,240,0.8);
+  }
+  .meta-pill span { color: var(--gold); font-weight: 600; }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: var(--cream);
+    border-bottom: 1px solid var(--light-rule);
+    padding: 14px 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .progress-track {
+    flex: 1;
+    height: 5px;
+    background: var(--light-rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  .score-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    opacity: 0.5;
+  }
+
+  /* Main */
+  main { max-width: 800px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* Section headings */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 48px 0 24px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light-rule);
+  }
+
+  /* Question card */
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--light-rule);
+    border-radius: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+  .q-header {
+    background: var(--cream);
+    border-bottom: 1px solid var(--light-rule);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: rgba(181,69,27,0.1);
+    padding: 3px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .q-topic {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    opacity: 0.8;
+  }
+
+  .q-body { padding: 20px 24px; }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 5px;
+    border: 1.5px solid var(--light-rule);
+    background: var(--paper);
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .option-label:hover { border-color: var(--accent2); background: #f0f6fb; }
+
+  .option-label input[type="radio"] { display: none; }
+
+  .radio-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #bbb;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .radio-circle::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .option-label input[type="radio"]:checked ~ .radio-circle {
+    border-color: var(--accent2);
+    background: var(--accent2);
+  }
+  .option-label input[type="radio"]:checked ~ .radio-circle::after { opacity: 1; }
+
+  .option-text {
+    font-size: 0.93rem;
+    color: #333;
+    line-height: 1.5;
+  }
+  .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 16px;
+  }
+
+  /* State: correct / wrong */
+  .option-label.correct {
+    border-color: var(--success) !important;
+    background: #edf7f1 !important;
+  }
+  .option-label.correct .radio-circle { border-color: var(--success); background: var(--success); }
+  .option-label.wrong {
+    border-color: var(--wrong) !important;
+    background: #fdf0f0 !important;
+  }
+  .option-label.wrong .radio-circle { border-color: var(--wrong); background: var(--wrong); }
+
+  /* Explanation */
+  .explanation {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #f8f4ff;
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.88rem;
+    color: #334;
+    line-height: 1.6;
+  }
+  .explanation.visible { display: block; }
+  .explanation strong { color: var(--accent2); }
+
+  /* Submit button */
+  .q-footer {
+    padding: 12px 24px 20px;
+    text-align: right;
+  }
+  .check-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .check-btn:hover { background: var(--accent); }
+  .check-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* Answer Key section */
+  .answer-key {
+    margin-top: 60px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ak-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .ak-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .ak-header p { font-style: italic; color: rgba(253,248,240,0.5); font-size: 0.88rem; }
+
+  .ak-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0;
+    padding: 0;
+  }
+  .ak-item {
+    padding: 16px 24px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ak-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    min-width: 28px;
+  }
+  .ak-ans {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7fdb9e;
+    min-width: 18px;
+  }
+  .ak-expl {
+    font-size: 0.82rem;
+    color: rgba(253,248,240,0.65);
+    line-height: 1.5;
+  }
+
+  /* Final score */
+  .final-score-section {
+    margin-top: 48px;
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--ink) 100%);
+    border-radius: 8px;
+    color: white;
+  }
+  .final-score-section h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 12px; }
+  .big-score { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--gold); }
+  .score-detail { font-size: 0.9rem; opacity: 0.75; margin-top: 8px; }
+  .submit-all-btn {
+    margin-top: 32px;
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .submit-all-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+  @media print {
+    .progress-bar-wrap { display: none; }
+    .check-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-tag">Practice Assessment</div>
+    <h1>Software Engineering</h1>
+    <div class="cover-sub">Multiple Choice Questions</div>
+    <div class="cover-meta">
+      <div class="meta-pill">Questions: <span>30</span></div>
+      <div class="meta-pill">Topics: <span>6</span></div>
+      <div class="meta-pill">Marks: <span>30</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <span class="progress-label">PROGRESS</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="score-badge" id="scoreLabel">0 / 30 answered</span>
+</div>
+
+<main>
+
+  <!-- SECTION 1 -->
+  <div class="section-title">1 — Introduction &amp; Definitions</div>
+
+  <!-- Q1 -->
+  <div class="q-card" id="q1">
+    <div class="q-header"><span class="q-num">Q 01</span><span class="q-topic">SE Definition</span></div>
+    <div class="q-body">
+      <div class="q-text">According to IEEE, Software Engineering is defined as the application of a systematic, disciplined and quantifiable approach to the:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q1" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Design and deployment of software only</span></label>
+        <label class="option-label"><input type="radio" name="q1" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Development, operation and maintenance of software</span></label>
+        <label class="option-label"><input type="radio" name="q1" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Testing and maintenance of software</span></label>
+        <label class="option-label"><input type="radio" name="q1" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Requirement gathering and design of software</span></label>
+      </div>
+      <div class="explanation" id="exp1"><strong>Answer: B</strong> — The IEEE definition explicitly states: "the application of a systematic, disciplined, quantifiable approach to software <em>development, operation and maintenance</em>." All three phases are included.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q1','B','exp1')">Check Answer</button></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q2">
+    <div class="q-header"><span class="q-num">Q 02</span><span class="q-topic">Fritz Bauer</span></div>
+    <div class="q-body">
+      <div class="q-text">Fritz Bauer's definition of Software Engineering emphasizes obtaining software that is:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q2" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Visually appealing and user-friendly</span></label>
+        <label class="option-label"><input type="radio" name="q2" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Economically reliable and works efficiently on real machines</span></label>
+        <label class="option-label"><input type="radio" name="q2" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Scalable and cloud-ready</span></label>
+        <label class="option-label"><input type="radio" name="q2" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Open-source and freely distributable</span></label>
+      </div>
+      <div class="explanation" id="exp2"><strong>Answer: B</strong> — Fritz Bauer defined SE as the establishment and use of sound engineering principles to obtain <em>economically reliable software that works efficiently on real machines</em>.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q2','B','exp2')">Check Answer</button></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q3">
+    <div class="q-header"><span class="q-num">Q 03</span><span class="q-topic">Software Crisis</span></div>
+    <div class="q-body">
+      <div class="q-text">The Software Crisis of the late 1960s arose primarily because:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q3" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Computers became too expensive</span></label>
+        <label class="option-label"><input type="radio" name="q3" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Demand for new software grew faster than the ability to create it</span></label>
+        <label class="option-label"><input type="radio" name="q3" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Programmers refused to document their code</span></label>
+        <label class="option-label"><input type="radio" name="q3" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">The internet was introduced too quickly</span></label>
+      </div>
+      <div class="explanation" id="exp3"><strong>Answer: B</strong> — A key cause of the Software Crisis was that demand for new software grew faster than the ability to create it, alongside outdated methods and tools that couldn't scale with hardware advancement.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q3','B','exp3')">Check Answer</button></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q4">
+    <div class="q-header"><span class="q-num">Q 04</span><span class="q-topic">Software Crisis</span></div>
+    <div class="q-body">
+      <div class="q-text">Which of the following was NOT listed as a cause of the Software Crisis?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q4" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Increasing complexity of software projects</span></label>
+        <label class="option-label"><input type="radio" name="q4" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Same tools lagging behind hardware advancement</span></label>
+        <label class="option-label"><input type="radio" name="q4" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Lack of internet infrastructure</span></label>
+        <label class="option-label"><input type="radio" name="q4" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Same workforce using outdated methods</span></label>
+      </div>
+      <div class="explanation" id="exp4"><strong>Answer: C</strong> — The notes list increasing complexity, scalability issues, outdated methods, and tools lagging behind hardware. "Lack of internet infrastructure" is not mentioned as a cause.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q4','C','exp4')">Check Answer</button></div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-title"> 2 — Key Principles of Software Engineering</div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q5">
+    <div class="q-header"><span class="q-num">Q 05</span><span class="q-topic">Modularity</span></div>
+    <div class="q-body">
+      <div class="q-text">Modularity in software engineering refers to:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q5" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Hiding implementation details from users</span></label>
+        <label class="option-label"><input type="radio" name="q5" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Breaking a project into smaller sub-modules that can be developed and tested independently</span></label>
+        <label class="option-label"><input type="radio" name="q5" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Wrapping data and functions into a single unit</span></label>
+        <label class="option-label"><input type="radio" name="q5" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Reusing the same component across multiple projects</span></label>
+      </div>
+      <div class="explanation" id="exp5"><strong>Answer: B</strong> — Modularity is defined as breaking down a project into smaller sub-modules so each can be <em>developed, tested and maintained independently</em>. Option C describes Encapsulation and A describes Abstraction.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q5','B','exp5')">Check Answer</button></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card" id="q6">
+    <div class="q-header"><span class="q-num">Q 06</span><span class="q-topic">Abstraction</span></div>
+    <div class="q-body">
+      <div class="q-text">Which principle involves hiding implementation details and exposing only the necessary functionality to other parts of the software?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q6" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Encapsulation</span></label>
+        <label class="option-label"><input type="radio" name="q6" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Reusability</span></label>
+        <label class="option-label"><input type="radio" name="q6" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Abstraction</span></label>
+        <label class="option-label"><input type="radio" name="q6" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Modularity</span></label>
+      </div>
+      <div class="explanation" id="exp6"><strong>Answer: C</strong> — Abstraction is defined as "hiding the implementation details of a component and exposing only the necessary functionality to other parts of the software." Encapsulation wraps data and functions; they are related but distinct concepts.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q6','C','exp6')">Check Answer</button></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card" id="q7">
+    <div class="q-header"><span class="q-num">Q 07</span><span class="q-topic">Encapsulation</span></div>
+    <div class="q-body">
+      <div class="q-text">Encapsulation protects the internal state of an object by:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q7" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Exposing all internal methods publicly</span></label>
+        <label class="option-label"><input type="radio" name="q7" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Breaking it into smaller sub-modules</span></label>
+        <label class="option-label"><input type="radio" name="q7" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Wrapping data and functions into a single unit, preventing external modification</span></label>
+        <label class="option-label"><input type="radio" name="q7" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Deploying software on multiple platforms</span></label>
+      </div>
+      <div class="explanation" id="exp7"><strong>Answer: C</strong> — Encapsulation is defined as "wrapping of the data and functions of an object into a single unit, and protecting the internal state of an object from external modification."</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q7','C','exp7')">Check Answer</button></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card" id="q8">
+    <div class="q-header"><span class="q-num">Q 08</span><span class="q-topic">Testing Principle</span></div>
+    <div class="q-body">
+      <div class="q-text">In software testing, Verification is done ______ and Validation is done ______.</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q8" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">During development; after development</span></label>
+        <label class="option-label"><input type="radio" name="q8" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">After development; during development</span></label>
+        <label class="option-label"><input type="radio" name="q8" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Before coding; after coding</span></label>
+        <label class="option-label"><input type="radio" name="q8" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">During deployment; during maintenance</span></label>
+      </div>
+      <div class="explanation" id="exp8"><strong>Answer: B</strong> — As stated in the notes: "Verification — done after development; Validation — done during development."</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q8','B','exp8')">Check Answer</button></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card" id="q9">
+    <div class="q-header"><span class="q-num">Q 09</span><span class="q-topic">Design Patterns</span></div>
+    <div class="q-body">
+      <div class="q-text">Design Patterns in software engineering are used to:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q9" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Replace the need for documentation</span></label>
+        <label class="option-label"><input type="radio" name="q9" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Solve recurring problems in software design by providing templates</span></label>
+        <label class="option-label"><input type="radio" name="q9" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Automate the deployment process</span></label>
+        <label class="option-label"><input type="radio" name="q9" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Manage version control systems</span></label>
+      </div>
+      <div class="explanation" id="exp9"><strong>Answer: B</strong> — Design Patterns are defined as "solving the recurring problems in software design by providing templates for solving them."</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q9','B','exp9')">Check Answer</button></div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-title">3 — Software Development Life Cycle</div>
+
+  <!-- Q10 -->
+  <div class="q-card" id="q10">
+    <div class="q-header"><span class="q-num">Q 10</span><span class="q-topic">SDLC Phases</span></div>
+    <div class="q-body">
+      <div class="q-text">Which SDLC phase corresponds to "Domain Analysis"?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q10" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Design</span></label>
+        <label class="option-label"><input type="radio" name="q10" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Implementation</span></label>
+        <label class="option-label"><input type="radio" name="q10" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Requirement Capture</span></label>
+        <label class="option-label"><input type="radio" name="q10" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Testing &amp; Verification</span></label>
+      </div>
+      <div class="explanation" id="exp10"><strong>Answer: C</strong> — Per the SDLC question pairing table: Requirement Capture ↔ Domain Analysis. This is a direct mapping from the notes.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q10','C','exp10')">Check Answer</button></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card" id="q11">
+    <div class="q-header"><span class="q-num">Q 11</span><span class="q-topic">SDLC Phases</span></div>
+    <div class="q-body">
+      <div class="q-text">The Maintenance phase of the SDLC primarily involves:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q11" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Structural and behavioural modelling</span></label>
+        <label class="option-label"><input type="radio" name="q11" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Module development and integration</span></label>
+        <label class="option-label"><input type="radio" name="q11" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Performance tuning, bug fixes, adding features, and updating</span></label>
+        <label class="option-label"><input type="radio" name="q11" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Releasing software for user use</span></label>
+      </div>
+      <div class="explanation" id="exp11"><strong>Answer: C</strong> — Maintenance is described as "Performance Tuning, bug fixes, adding features, updating." Option D describes Deployment, and Option B describes Implementation.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q11','C','exp11')">Check Answer</button></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card" id="q12">
+    <div class="q-header"><span class="q-num">Q 12</span><span class="q-topic">Life Cycle Models</span></div>
+    <div class="q-body">
+      <div class="q-text">Which software life cycle model is described as "iterative and risk-driven"?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q12" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Waterfall Model</span></label>
+        <label class="option-label"><input type="radio" name="q12" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Prototype Model</span></label>
+        <label class="option-label"><input type="radio" name="q12" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Iterative Model</span></label>
+        <label class="option-label"><input type="radio" name="q12" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Spiral Model</span></label>
+      </div>
+      <div class="explanation" id="exp12"><strong>Answer: D</strong> — The notes explicitly describe the Spiral Model as "iterative, risk-driven." The Iterative Model is "repeated build-test cycles," which is different from being specifically risk-driven.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q12','D','exp12')">Check Answer</button></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card" id="q13">
+    <div class="q-header"><span class="q-num">Q 13</span><span class="q-topic">Life Cycle Models</span></div>
+    <div class="q-body">
+      <div class="q-text">The Prototype Model of software development is characterized by:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q13" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">A linear sequential approach with no going back</span></label>
+        <label class="option-label"><input type="radio" name="q13" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Building a working prototype early in the development process</span></label>
+        <label class="option-label"><input type="radio" name="q13" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Risk analysis at every iteration</span></label>
+        <label class="option-label"><input type="radio" name="q13" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Repeated build-test cycles only</span></label>
+      </div>
+      <div class="explanation" id="exp13"><strong>Answer: B</strong> — The Prototype Model "builds a working prototype early." Option A is Waterfall, Option C is Spiral, and Option D is Iterative.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q13','B','exp13')">Check Answer</button></div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-title">4 — Characteristics of Good Software</div>
+
+  <!-- Q14 -->
+  <div class="q-card" id="q14">
+    <div class="q-header"><span class="q-num">Q 14</span><span class="q-topic">Operational Characteristics</span></div>
+    <div class="q-body">
+      <div class="q-text">The extent to which a software performs its intended functions without failure is called:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q14" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Robustness</span></label>
+        <label class="option-label"><input type="radio" name="q14" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Correctness</span></label>
+        <label class="option-label"><input type="radio" name="q14" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Accuracy</span></label>
+        <label class="option-label"><input type="radio" name="q14" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Reliability</span></label>
+      </div>
+      <div class="explanation" id="exp14"><strong>Answer: B (Correctness)</strong> — As per the practice question in the notes: Correctness means the software performs its intended functions. Reliability means it does so without failure. The primary answer is Correctness.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q14','B','exp14')">Check Answer</button></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card" id="q15">
+    <div class="q-header"><span class="q-num">Q 15</span><span class="q-topic">Operational Characteristics</span></div>
+    <div class="q-body">
+      <div class="q-text">The ability of software to continue operating correctly despite the introduction of invalid inputs is called:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q15" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Portability</span></label>
+        <label class="option-label"><input type="radio" name="q15" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Reliability</span></label>
+        <label class="option-label"><input type="radio" name="q15" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Robustness</span></label>
+        <label class="option-label"><input type="radio" name="q15" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Fault Tolerance</span></label>
+      </div>
+      <div class="explanation" id="exp15"><strong>Answer: C (Robustness)</strong> — Directly from the practice questions: "Robustness is the ability of a system to cope with errors during execution and with erroneous input."</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q15','C','exp15')">Check Answer</button></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card" id="q16">
+    <div class="q-header"><span class="q-num">Q 16</span><span class="q-topic">Transitional Characteristics</span></div>
+    <div class="q-body">
+      <div class="q-text">Which characteristic is demonstrated when software can perform the same function in multiple settings and platforms?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q16" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Interoperability</span></label>
+        <label class="option-label"><input type="radio" name="q16" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Flexibility</span></label>
+        <label class="option-label"><input type="radio" name="q16" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Portability</span></label>
+        <label class="option-label"><input type="radio" name="q16" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Scalability</span></label>
+      </div>
+      <div class="explanation" id="exp16"><strong>Answer: C (Portability)</strong> — Portability is "demonstrated when software can perform the same function in multiple settings and platforms." This is a Transitional Characteristic.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q16','C','exp16')">Check Answer</button></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card" id="q17">
+    <div class="q-header"><span class="q-num">Q 17</span><span class="q-topic">Maintenance Characteristics</span></div>
+    <div class="q-body">
+      <div class="q-text">A software product has high Modularity (as a maintenance characteristic) if:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q17" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">It can be sold for a higher price</span></label>
+        <label class="option-label"><input type="radio" name="q17" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">It can be separated into independent sections and modified and tested independently</span></label>
+        <label class="option-label"><input type="radio" name="q17" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">It works on all operating systems</span></label>
+        <label class="option-label"><input type="radio" name="q17" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">It requires no maintenance once deployed</span></label>
+      </div>
+      <div class="explanation" id="exp17"><strong>Answer: B</strong> — As a Maintenance Characteristic: "A software product has high modularity if it can be separated into independent sections and modified and tested independently."</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q17','B','exp17')">Check Answer</button></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card" id="q18">
+    <div class="q-header"><span class="q-num">Q 18</span><span class="q-topic">Characteristics Category</span></div>
+    <div class="q-body">
+      <div class="q-text">Interoperability and Reusability fall under which category of software characteristics?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q18" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Operational Characteristics</span></label>
+        <label class="option-label"><input type="radio" name="q18" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Transitional Characteristics</span></label>
+        <label class="option-label"><input type="radio" name="q18" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Maintenance Characteristics</span></label>
+        <label class="option-label"><input type="radio" name="q18" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Functional Requirements</span></label>
+      </div>
+      <div class="explanation" id="exp18"><strong>Answer: B (Transitional)</strong> — The notes clearly classify Interoperability, Reusability, and Portability under Transitional Characteristics — dealing with moving software across platforms.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q18','B','exp18')">Check Answer</button></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card" id="q19">
+    <div class="q-header"><span class="q-num">Q 19</span><span class="q-topic">Functional vs Non-Functional</span></div>
+    <div class="q-body">
+      <div class="q-text">Which one of the following is a functional requirement?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q19" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Portability</span></label>
+        <label class="option-label"><input type="radio" name="q19" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Robustness</span></label>
+        <label class="option-label"><input type="radio" name="q19" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Maintainability</span></label>
+        <label class="option-label"><input type="radio" name="q19" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">None of the above</span></label>
+      </div>
+      <div class="explanation" id="exp19"><strong>Answer: D (None of the above)</strong> — Portability, Robustness, and Maintainability are all non-functional requirements. Functional requirements describe WHAT the system does; non-functional describe HOW WELL it does it.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q19','D','exp19')">Check Answer</button></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card" id="q20">
+    <div class="q-header"><span class="q-num">Q 20</span><span class="q-topic">Operational Characteristics</span></div>
+    <div class="q-body">
+      <div class="q-text">Which operational characteristic ensures that software does not have any unintended consequences?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q20" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Security</span></label>
+        <label class="option-label"><input type="radio" name="q20" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Safety</span></label>
+        <label class="option-label"><input type="radio" name="q20" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Integrity</span></label>
+        <label class="option-label"><input type="radio" name="q20" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Reliability</span></label>
+      </div>
+      <div class="explanation" id="exp20"><strong>Answer: C (Integrity)</strong> — Integrity is defined as: "the software should not have any unintended consequences." Safety deals with environmental/life harm; Security protects from external threats.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q20','C','exp20')">Check Answer</button></div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-title">5 — Classification of Software</div>
+
+  <!-- Q21 -->
+  <div class="q-card" id="q21">
+    <div class="q-header"><span class="q-num">Q 21</span><span class="q-topic">Software Classification</span></div>
+    <div class="q-body">
+      <div class="q-text">Software that is covered by copyright but purchasers are allowed to distribute copies is called:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q21" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Freeware</span></label>
+        <label class="option-label"><input type="radio" name="q21" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Shareware</span></label>
+        <label class="option-label"><input type="radio" name="q21" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Public Domain Software</span></label>
+        <label class="option-label"><input type="radio" name="q21" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Commercial Software</span></label>
+      </div>
+      <div class="explanation" id="exp21"><strong>Answer: B (Shareware)</strong> — Shareware is "covered by copyright but purchasers are allowed to distribute copies." Freeware allows distribution but not for profit. Public Domain has no copyright at all.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q21','B','exp21')">Check Answer</button></div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card" id="q22">
+    <div class="q-header"><span class="q-num">Q 22</span><span class="q-topic">Software Types</span></div>
+    <div class="q-body">
+      <div class="q-text">Software with no copyright that is freely usable by anyone is called:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q22" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Freeware</span></label>
+        <label class="option-label"><input type="radio" name="q22" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Open-source Software</span></label>
+        <label class="option-label"><input type="radio" name="q22" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Shareware</span></label>
+        <label class="option-label"><input type="radio" name="q22" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Public Domain Software</span></label>
+      </div>
+      <div class="explanation" id="exp22"><strong>Answer: D (Public Domain Software)</strong> — Public Domain Software has "no copyright; freely usable by anyone." Freeware still has copyright, it just allows free distribution (not for profit).</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q22','D','exp22')">Check Answer</button></div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card" id="q23">
+    <div class="q-header"><span class="q-num">Q 23</span><span class="q-topic">Software Classification</span></div>
+    <div class="q-body">
+      <div class="q-text">Software designed for a specific Operating System is classified as:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q23" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Cloud-based Software</span></label>
+        <label class="option-label"><input type="radio" name="q23" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Cross-platform Software</span></label>
+        <label class="option-label"><input type="radio" name="q23" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Native Software</span></label>
+        <label class="option-label"><input type="radio" name="q23" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Enterprise Software</span></label>
+      </div>
+      <div class="explanation" id="exp23"><strong>Answer: C (Native Software)</strong> — Per the classification by platform: "Native software (designed for specific Operating System)" vs "Cross-platform software (runs on multiple Operating Systems)."</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q23','C','exp23')">Check Answer</button></div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card" id="q24">
+    <div class="q-header"><span class="q-num">Q 24</span><span class="q-topic">Application-Based Types</span></div>
+    <div class="q-body">
+      <div class="q-text">Which of the following is NOT listed as a type of Application-Based Software in the notes?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q24" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Embedded Software</span></label>
+        <label class="option-label"><input type="radio" name="q24" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Artificial Intelligence Software</span></label>
+        <label class="option-label"><input type="radio" name="q24" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Blockchain Software</span></label>
+        <label class="option-label"><input type="radio" name="q24" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Entertainment Software</span></label>
+      </div>
+      <div class="explanation" id="exp24"><strong>Answer: C (Blockchain Software)</strong> — The notes list: System Software, Application Software, Networking & Web, Embedded, Reservation, Business, Entertainment, AI, Scientific, Utility, and Document Management Software. Blockchain is not in the list.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q24','C','exp24')">Check Answer</button></div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-card" id="q25">
+    <div class="q-header"><span class="q-num">Q 25</span><span class="q-topic">Copyright Types</span></div>
+    <div class="q-body">
+      <div class="q-text">Freeware differs from Public Domain software in that:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q25" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Freeware costs money whereas Public Domain does not</span></label>
+        <label class="option-label"><input type="radio" name="q25" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Freeware allows distribution for profit; Public Domain does not</span></label>
+        <label class="option-label"><input type="radio" name="q25" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Freeware is copyrighted and cannot be distributed for profit; Public Domain has no copyright</span></label>
+        <label class="option-label"><input type="radio" name="q25" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">There is no difference; they are the same</span></label>
+      </div>
+      <div class="explanation" id="exp25"><strong>Answer: C</strong> — Freeware: "copies can be made for archival and distribution purposes but distribution cannot be for profit." Public Domain: "no copyright; freely usable by anyone." Freeware still holds copyright.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q25','C','exp25')">Check Answer</button></div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section-title">6 — Objectives of Software Engineering</div>
+
+  <!-- Q26 -->
+  <div class="q-card" id="q26">
+    <div class="q-header"><span class="q-num">Q 26</span><span class="q-topic">SE Objectives</span></div>
+    <div class="q-body">
+      <div class="q-text">Which objective of software engineering refers to the ability of software to work seamlessly with other systems?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q26" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Portability</span></label>
+        <label class="option-label"><input type="radio" name="q26" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Interoperability</span></label>
+        <label class="option-label"><input type="radio" name="q26" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Adaptability</span></label>
+        <label class="option-label"><input type="radio" name="q26" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Reliability</span></label>
+      </div>
+      <div class="explanation" id="exp26"><strong>Answer: B (Interoperability)</strong> — From the Objectives table: "Interoperability — Software should work seamlessly with other systems." Portability is about running on different platforms.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q26','B','exp26')">Check Answer</button></div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="q-card" id="q27">
+    <div class="q-header"><span class="q-num">Q 27</span><span class="q-topic">SE Objectives</span></div>
+    <div class="q-body">
+      <div class="q-text">The objective "software should run across different platforms with minimal changes" is called:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q27" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Reusability</span></label>
+        <label class="option-label"><input type="radio" name="q27" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Adaptability</span></label>
+        <label class="option-label"><input type="radio" name="q27" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Portability</span></label>
+        <label class="option-label"><input type="radio" name="q27" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Interoperability</span></label>
+      </div>
+      <div class="explanation" id="exp27"><strong>Answer: C (Portability)</strong> — "Portability — Software should run across different platforms with minimal changes." This appears in the Objectives table in the notes.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q27','C','exp27')">Check Answer</button></div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="q-card" id="q28">
+    <div class="q-header"><span class="q-num">Q 28</span><span class="q-topic">SE Objectives</span></div>
+    <div class="q-body">
+      <div class="q-text">How many primary objectives of Software Engineering are listed in the notes?</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q28" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">6</span></label>
+        <label class="option-label"><input type="radio" name="q28" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">7</span></label>
+        <label class="option-label"><input type="radio" name="q28" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">8</span></label>
+        <label class="option-label"><input type="radio" name="q28" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">9</span></label>
+      </div>
+      <div class="explanation" id="exp28"><strong>Answer: D (9)</strong> — The notes list 9 objectives: Maintainability, Efficiency, Correctness, Reusability, Testability, Reliability, Adaptability, Interoperability, and Portability.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q28','D','exp28')">Check Answer</button></div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="q-card" id="q29">
+    <div class="q-header"><span class="q-num">Q 29</span><span class="q-topic">Agile Methodology</span></div>
+    <div class="q-body">
+      <div class="q-text">Agile Methodology focuses on:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q29" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">A rigid, plan-driven approach with no changes after requirements</span></label>
+        <label class="option-label"><input type="radio" name="q29" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Building a working prototype at the earliest stage</span></label>
+        <label class="option-label"><input type="radio" name="q29" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Iterative and incremental development focusing on customer satisfaction, rapid delivery and flexibility</span></label>
+        <label class="option-label"><input type="radio" name="q29" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Risk-driven development using spirals</span></label>
+      </div>
+      <div class="explanation" id="exp29"><strong>Answer: C</strong> — Agile Methodology is defined as "using iterative and incremental development processes that focus on customer satisfaction, rapid delivery and flexibility." Option D describes Spiral Model.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q29','C','exp29')">Check Answer</button></div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="q-card" id="q30">
+    <div class="q-header"><span class="q-num">Q 30</span><span class="q-topic">SDLC Mapping</span></div>
+    <div class="q-body">
+      <div class="q-text">In the SDLC question pairing, the Design phase maps to:</div>
+      <div class="options">
+        <label class="option-label"><input type="radio" name="q30" value="A"><span class="radio-circle"></span><span class="opt-letter">A</span><span class="option-text">Domain Analysis</span></label>
+        <label class="option-label"><input type="radio" name="q30" value="B"><span class="radio-circle"></span><span class="opt-letter">B</span><span class="option-text">Module Development and Integration</span></label>
+        <label class="option-label"><input type="radio" name="q30" value="C"><span class="radio-circle"></span><span class="opt-letter">C</span><span class="option-text">Structural and Behavioural Modelling</span></label>
+        <label class="option-label"><input type="radio" name="q30" value="D"><span class="radio-circle"></span><span class="opt-letter">D</span><span class="option-text">Performance Tuning</span></label>
+      </div>
+      <div class="explanation" id="exp30"><strong>Answer: C</strong> — From the SDLC mapping table: Design ↔ Structural and Behavioural Modelling. Domain Analysis = Requirement Capture; Module Development = Implementation; Performance Tuning = Maintenance.</div>
+    </div>
+    <div class="q-footer"><button class="check-btn" onclick="check('q30','C','exp30')">Check Answer</button></div>
+  </div>
+
+  <!-- SUBMIT ALL -->
+  <div class="final-score-section" id="finalSection" style="display:none">
+    <h3>Quiz Complete!</h3>
+    <div class="big-score" id="bigScore">—</div>
+    <div class="score-detail" id="scoreDetail">out of 30 questions</div>
+  </div>
+
+  <div style="text-align:center; margin-top: 40px;">
+    <button class="submit-all-btn" onclick="submitAll()">Submit All &amp; See Final Score</button>
+  </div>
+
+  <!-- ANSWER KEY
+  <div class="answer-key" style="margin-top: 60px;">
+    <div class="ak-header">
+      <h2>Answer Key &amp; Explanations</h2>
+      <p>All answers derived from SE_Notes_Final_v3</p>
+    </div>
+    <div class="ak-grid">
+      <div class="ak-item"><span class="ak-num">Q01</span><span class="ak-ans">B</span><span class="ak-expl">IEEE definition includes development, operation AND maintenance</span></div>
+      <div class="ak-item"><span class="ak-num">Q02</span><span class="ak-ans">B</span><span class="ak-expl">Bauer: economically reliable software on real machines</span></div>
+      <div class="ak-item"><span class="ak-num">Q03</span><span class="ak-ans">B</span><span class="ak-expl">Demand grew faster than ability to create software</span></div>
+      <div class="ak-item"><span class="ak-num">Q04</span><span class="ak-ans">C</span><span class="ak-expl">Internet infrastructure not listed as a crisis cause</span></div>
+      <div class="ak-item"><span class="ak-num">Q05</span><span class="ak-ans">B</span><span class="ak-expl">Modularity = smaller sub-modules developed independently</span></div>
+      <div class="ak-item"><span class="ak-num">Q06</span><span class="ak-ans">C</span><span class="ak-expl">Abstraction hides implementation, exposes only needed functionality</span></div>
+      <div class="ak-item"><span class="ak-num">Q07</span><span class="ak-ans">C</span><span class="ak-expl">Encapsulation wraps data+functions, prevents external modification</span></div>
+      <div class="ak-item"><span class="ak-num">Q08</span><span class="ak-ans">B</span><span class="ak-expl">Verification: after dev; Validation: during dev</span></div>
+      <div class="ak-item"><span class="ak-num">Q09</span><span class="ak-ans">B</span><span class="ak-expl">Design Patterns provide templates for recurring design problems</span></div>
+      <div class="ak-item"><span class="ak-num">Q10</span><span class="ak-ans">C</span><span class="ak-expl">Requirement Capture ↔ Domain Analysis (direct mapping)</span></div>
+      <div class="ak-item"><span class="ak-num">Q11</span><span class="ak-ans">C</span><span class="ak-expl">Maintenance = performance tuning, bug fixes, new features</span></div>
+      <div class="ak-item"><span class="ak-num">Q12</span><span class="ak-ans">D</span><span class="ak-expl">Spiral Model = iterative AND risk-driven</span></div>
+      <div class="ak-item"><span class="ak-num">Q13</span><span class="ak-ans">B</span><span class="ak-expl">Prototype Model builds working prototype early</span></div>
+      <div class="ak-item"><span class="ak-num">Q14</span><span class="ak-ans">B</span><span class="ak-expl">Correctness = performs intended functions (from practice Q in notes)</span></div>
+      <div class="ak-item"><span class="ak-num">Q15</span><span class="ak-ans">C</span><span class="ak-expl">Robustness = handles invalid inputs gracefully</span></div>
+      <div class="ak-item"><span class="ak-num">Q16</span><span class="ak-ans">C</span><span class="ak-expl">Portability = same function across multiple platforms</span></div>
+      <div class="ak-item"><span class="ak-num">Q17</span><span class="ak-ans">B</span><span class="ak-expl">High modularity = separable, independently modifiable sections</span></div>
+      <div class="ak-item"><span class="ak-num">Q18</span><span class="ak-ans">B</span><span class="ak-expl">Interoperability & Reusability = Transitional Characteristics</span></div>
+      <div class="ak-item"><span class="ak-num">Q19</span><span class="ak-ans">D</span><span class="ak-expl">All three options are non-functional requirements</span></div>
+      <div class="ak-item"><span class="ak-num">Q20</span><span class="ak-ans">C</span><span class="ak-expl">Integrity = no unintended consequences</span></div>
+      <div class="ak-item"><span class="ak-num">Q21</span><span class="ak-ans">B</span><span class="ak-expl">Shareware = copyrighted but distributable copies allowed</span></div>
+      <div class="ak-item"><span class="ak-num">Q22</span><span class="ak-ans">D</span><span class="ak-expl">Public Domain = no copyright, freely usable by anyone</span></div>
+      <div class="ak-item"><span class="ak-num">Q23</span><span class="ak-ans">C</span><span class="ak-expl">Native Software = designed for specific OS</span></div>
+      <div class="ak-item"><span class="ak-num">Q24</span><span class="ak-ans">C</span><span class="ak-expl">Blockchain not listed; 11 types listed, not Blockchain</span></div>
+      <div class="ak-item"><span class="ak-num">Q25</span><span class="ak-ans">C</span><span class="ak-expl">Freeware: copyrighted but not for profit; PD: no copyright</span></div>
+      <div class="ak-item"><span class="ak-num">Q26</span><span class="ak-ans">B</span><span class="ak-expl">Interoperability = works seamlessly with other systems</span></div>
+      <div class="ak-item"><span class="ak-num">Q27</span><span class="ak-ans">C</span><span class="ak-expl">Portability = runs across platforms with minimal changes</span></div>
+      <div class="ak-item"><span class="ak-num">Q28</span><span class="ak-ans">D</span><span class="ak-expl">9 objectives listed in the notes table</span></div>
+      <div class="ak-item"><span class="ak-num">Q29</span><span class="ak-ans">C</span><span class="ak-expl">Agile = iterative, incremental, customer satisfaction + flexibility</span></div>
+      <div class="ak-item"><span class="ak-num">Q30</span><span class="ak-ans">C</span><span class="ak-expl">Design ↔ Structural and Behavioural Modelling</span></div>
+    </div>
+  </div> -->
+
+</main>
+
+<script>
+  const answers = {};
+  const correct = {
+    q1:'B',q2:'B',q3:'B',q4:'C',q5:'B',q6:'C',q7:'C',q8:'B',q9:'B',q10:'C',
+    q11:'C',q12:'D',q13:'B',q14:'B',q15:'C',q16:'C',q17:'B',q18:'B',q19:'D',q20:'C',
+    q21:'B',q22:'D',q23:'C',q24:'C',q25:'C',q26:'B',q27:'C',q28:'D',q29:'C',q30:'C'
+  };
+
+  function check(qid, ans, expId) {
+    const selected = document.querySelector(`input[name="${qid}"]:checked`);
+    if (!selected) { alert('Please select an answer first.'); return; }
+    const val = selected.value;
+    answers[qid] = val;
+
+    // Style labels
+    const labels = document.querySelectorAll(`input[name="${qid}"]`);
+    labels.forEach(inp => {
+      const label = inp.closest('.option-label');
+      label.classList.remove('correct','wrong');
+      if (inp.value === correct[qid]) label.classList.add('correct');
+      else if (inp.value === val && val !== correct[qid]) label.classList.add('wrong');
+      inp.disabled = true;
+    });
+
+    // Show explanation
+    document.getElementById(expId).classList.add('visible');
+
+    // Disable button
+    document.querySelector(`#${qid} .check-btn`).disabled = true;
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const done = Object.keys(answers).length;
+    document.getElementById('progressFill').style.width = (done/30*100) + '%';
+    document.getElementById('scoreLabel').textContent = `${done} / 30 answered`;
+  }
+
+  function submitAll() {
+    // Check all unanswered
+    for (let i = 1; i <= 30; i++) {
+      const qid = 'q' + i;
+      if (!answers[qid]) {
+        const btn = document.querySelector(`#${qid} .check-btn`);
+        if (btn && !btn.disabled) {
+          document.getElementById(qid).scrollIntoView({behavior:'smooth'});
+          alert(`Please answer Question ${i} first.`);
+          return;
+        }
+      }
+    }
+
+    let score = 0;
+    Object.keys(answers).forEach(q => {
+      if (answers[q] === correct[q]) score++;
+    });
+
+    document.getElementById('bigScore').textContent = score + '/30';
+    let grade = '';
+    if (score >= 27) grade = '🏆 Excellent!';
+    else if (score >= 21) grade = '👍 Good Job!';
+    else if (score >= 15) grade = '📚 Keep Studying!';
+    else grade = '💪 Needs More Practice';
+    document.getElementById('scoreDetail').textContent = `${grade} — You got ${score} out of 30 correct.`;
+    document.getElementById('finalSection').style.display = 'block';
+    document.getElementById('finalSection').scrollIntoView({behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
